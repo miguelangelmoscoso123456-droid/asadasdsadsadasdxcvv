@@ -1,0 +1,804 @@
+$hacker-primary: #6a0dad; // Purple
+$hacker-secondary: #4b0082; // Dark purple
+$hacker-accent: #8a2be2; // Blue violet
+$hacker-bg: #0a0a0a; // Very dark black
+$hacker-text: #e6e6fa; // Light purple/lavender
+
+// Hacker-style animations
+@keyframes scanlines {
+	0% { transform: translateY(0); }
+	100% { transform: translateY(4px); }
+}
+
+@keyframes glitch {
+	0%, 100% { transform: translate(0); }
+	20% { transform: translate(-2px, 2px); }
+	40% { transform: translate(-2px, -2px); }
+	60% { transform: translate(2px, 2px); }
+	80% { transform: translate(2px, -2px); }
+}
+
+@keyframes matrixFall {
+	0% { transform: translateY(-100vh); opacity: 1; }
+	100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes tailWag {
+	0%, 100% { transform: rotate(0deg); }
+	25% { transform: rotate(10deg); }
+	75% { transform: rotate(-10deg); }
+}
+
+@keyframes smokeRise {
+	0% { transform: translateY(0) scale(0.8); opacity: 1; }
+	50% { transform: translateY(-50px) scale(1.2); opacity: 0.8; }
+	100% { transform: translateY(-120px) scale(1.8); opacity: 0; }
+}
+
+@keyframes signatureGlow {
+	0%, 100% { text-shadow: 0 0 5px $hacker-accent; }
+	50% { text-shadow: 0 0 20px $hacker-accent, 0 0 30px $hacker-accent; }
+}
+
+body{
+	height: 100vh;
+	font-family: 'Courier New', monospace; // Hacker-style font
+
+	text-align: center;
+	color: $hacker-text;
+	background: $hacker-bg;
+	display: flex;
+  	align-items: center;
+  	justify-content: center;
+  	overflow: hidden;
+	
+	// Add subtle matrix-like background effect
+	&::before {
+		content: '';
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: 
+			radial-gradient(circle at 20% 80%, rgba($hacker-primary, 0.1) 0%, transparent 50%),
+			radial-gradient(circle at 80% 20%, rgba($hacker-accent, 0.1) 0%, transparent 50%);
+		pointer-events: none;
+		z-index: -1;
+	}
+	
+	// Add animated scan lines effect
+	&::after {
+		content: '';
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(
+			transparent 50%,
+			rgba($hacker-accent, 0.03) 50%
+		);
+		background-size: 100% 4px;
+		animation: scanlines 0.1s linear infinite;
+		pointer-events: none;
+		z-index: 1;
+	}
+}
+
+// Matrix Rain Effect
+.matrix-rain {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: -2;
+	overflow: hidden;
+	
+	.matrix-column {
+		position: absolute;
+		top: -100vh;
+		font-family: 'Courier New', monospace;
+		font-size: 18px;
+		color: $hacker-accent;
+		text-shadow: 0 0 10px $hacker-accent, 0 0 20px $hacker-primary;
+		animation: matrixFall linear infinite;
+		opacity: 0.9;
+		font-weight: bold;
+	}
+}
+
+// Smoke Effect
+.smoke-effect {
+	position: absolute;
+	pointer-events: none;
+	z-index: 10;
+	
+	.smoke-particle {
+		position: absolute;
+		width: 8px;
+		height: 8px;
+		background: radial-gradient(circle, $hacker-accent 0%, $hacker-primary 50%, transparent 80%);
+		border-radius: 50%;
+		animation: smokeRise 3s ease-out forwards;
+		box-shadow: 0 0 10px $hacker-accent, 0 0 20px $hacker-primary;
+	}
+}
+
+// Progress Bar
+.progress-container {
+	position: fixed;
+	bottom: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 100;
+	display: none;
+	
+	&.visible {
+		display: block;
+	}
+}
+
+.progress-bar {
+	width: 300px;
+	height: 6px;
+	background-color: rgba($hacker-bg, 0.8);
+	border: 1px solid $hacker-primary;
+	border-radius: 3px;
+	overflow: hidden;
+	box-shadow: 0 0 10px $hacker-accent;
+}
+
+.progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, $hacker-primary, $hacker-accent);
+	width: 0%;
+	transition: width 0.3s ease;
+	box-shadow: 0 0 10px $hacker-accent;
+}
+
+.progress-text {
+	color: $hacker-text;
+	font-family: 'Courier New', monospace;
+	font-size: 12px;
+	text-align: center;
+	margin-top: 5px;
+	text-shadow: 0 0 5px $hacker-accent;
+}
+
+// Digital Signature
+.digital-signature {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 100;
+	opacity: 0.8;
+	
+	.signature-text {
+		font-family: 'Courier New', monospace;
+		font-size: 12px;
+		color: $hacker-text;
+		animation: signatureGlow 3s ease-in-out infinite;
+	}
+	
+	.signature-line {
+		width: 100%;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, $hacker-accent, transparent);
+		margin-top: 2px;
+		box-shadow: 0 0 5px $hacker-accent;
+	}
+}
+
+// Center Buttons Container
+.center-buttons {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: none;
+	flex-direction: column;
+	gap: 15px;
+	z-index: 1000;
+	align-items: center;
+	
+	&.visible {
+		display: flex;
+	}
+}
+
+// Store Button
+.store-button {
+	background: linear-gradient(45deg, $hacker-primary, $hacker-accent);
+	border: 2px solid $hacker-accent;
+	color: $hacker-text;
+	padding: 12px 30px;
+	border-radius: 8px;
+	font-family: 'Courier New', monospace;
+	font-weight: bold;
+	font-size: 14px;
+	cursor: pointer;
+	box-shadow: 0 0 15px $hacker-accent;
+	transition: all 0.3s ease;
+	width: 200px;
+	text-align: center;
+	
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 0 25px $hacker-accent;
+		background: linear-gradient(45deg, $hacker-accent, $hacker-primary);
+	}
+}
+
+// View Counter
+.view-counter {
+	position: fixed;
+	top: 20px;
+	left: 20px;
+	background: rgba($hacker-bg, 0.9);
+	border: 1px solid $hacker-primary;
+	padding: 8px 12px;
+	border-radius: 6px;
+	z-index: 1000;
+	
+	.counter-text {
+		color: $hacker-text;
+		font-family: 'Courier New', monospace;
+		font-size: 12px;
+		text-shadow: 0 0 5px $hacker-accent;
+	}
+}
+
+// References Button
+.references-button {
+	background: linear-gradient(45deg, $hacker-secondary, $hacker-primary);
+	border: 2px solid $hacker-accent;
+	color: $hacker-text;
+	padding: 12px 30px;
+	border-radius: 8px;
+	font-family: 'Courier New', monospace;
+	font-weight: bold;
+	font-size: 14px;
+	cursor: pointer;
+	box-shadow: 0 0 15px $hacker-accent;
+	transition: all 0.3s ease;
+	width: 200px;
+	text-align: center;
+	
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 0 25px $hacker-accent;
+	}
+}
+
+// Chat Bar
+.chat-bar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	background: $hacker-bg;
+	border-top: 2px solid $hacker-primary;
+	z-index: 1000;
+	box-shadow: 0 -5px 20px $hacker-accent;
+	transition: all 0.3s ease;
+	display: none;
+	
+	&.visible {
+		display: block;
+	}
+	
+	&.collapsed {
+		.chat-bar-content {
+			display: none;
+		}
+		
+		.chat-toggle {
+			transform: rotate(180deg);
+		}
+	}
+}
+
+.chat-bar-header {
+	background: linear-gradient(45deg, $hacker-primary, $hacker-secondary);
+	padding: 10px 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	
+	span {
+		color: $hacker-text;
+		font-family: 'Courier New', monospace;
+		font-weight: bold;
+		font-size: 14px;
+		text-shadow: 0 0 5px $hacker-accent;
+	}
+}
+
+.chat-toggle {
+	background: none;
+	border: none;
+	color: $hacker-text;
+	font-size: 16px;
+	cursor: pointer;
+	padding: 5px;
+	border-radius: 3px;
+	transition: all 0.3s ease;
+	
+	&:hover {
+		background: rgba($hacker-accent, 0.3);
+	}
+}
+
+// Store Modal
+.store-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba($hacker-bg, 0.95);
+	z-index: 2000;
+	display: none;
+	overflow-y: auto;
+	
+	&.visible {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+}
+
+.store-content {
+	background: $hacker-bg;
+	border: 2px solid $hacker-primary;
+	border-radius: 10px;
+	width: 90%;
+	max-width: 800px;
+	max-height: 80vh;
+	box-shadow: 0 0 30px $hacker-accent;
+	overflow: hidden;
+}
+
+.store-header {
+	background: linear-gradient(45deg, $hacker-primary, $hacker-secondary);
+	padding: 15px 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	
+	h2 {
+		color: $hacker-text;
+		font-family: 'Courier New', monospace;
+		font-size: 18px;
+		margin: 0;
+		text-shadow: 0 0 10px $hacker-accent;
+	}
+	
+	.close-store {
+		background: none;
+		border: none;
+		color: $hacker-text;
+		font-size: 20px;
+		cursor: pointer;
+		padding: 5px;
+		border-radius: 3px;
+		transition: all 0.3s ease;
+		
+		&:hover {
+			background: rgba($hacker-accent, 0.3);
+		}
+	}
+}
+
+.store-body {
+	padding: 20px;
+	max-height: 60vh;
+	overflow-y: auto;
+	color: $hacker-text;
+	font-family: 'Courier New', monospace;
+	font-size: 12px;
+	line-height: 1.4;
+	
+	.product-section {
+		margin-bottom: 20px;
+		padding: 15px;
+		border: 1px solid $hacker-primary;
+		border-radius: 8px;
+		background: rgba($hacker-secondary, 0.1);
+		
+		.section-title {
+			color: $hacker-accent;
+			font-weight: bold;
+			font-size: 14px;
+			margin-bottom: 10px;
+			text-shadow: 0 0 5px $hacker-accent;
+		}
+		
+		.product-item {
+			margin: 5px 0;
+			padding-left: 15px;
+			color: $hacker-text;
+		}
+	}
+}
+
+.store-footer {
+	padding: 15px 20px;
+	background: rgba($hacker-secondary, 0.2);
+	text-align: center;
+	
+	.buy-button {
+		display: inline-block;
+		background: linear-gradient(45deg, $hacker-accent, $hacker-primary);
+		color: $hacker-text;
+		padding: 12px 25px;
+		border-radius: 8px;
+		text-decoration: none;
+		font-family: 'Courier New', monospace;
+		font-weight: bold;
+		font-size: 14px;
+		box-shadow: 0 0 15px $hacker-accent;
+		transition: all 0.3s ease;
+		
+		&:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 0 25px $hacker-accent;
+		}
+	}
+}
+
+.chat-bar-content {
+	height: 300px;
+	display: flex;
+	flex-direction: column;
+}
+
+.chat-messages {
+	flex: 1;
+	padding: 10px;
+	overflow-y: auto;
+	background: rgba($hacker-bg, 0.8);
+	
+	.message {
+		margin: 8px 0;
+		padding: 8px 12px;
+		border-radius: 8px;
+		font-family: 'Courier New', monospace;
+		font-size: 11px;
+		
+		&.user-message {
+			background: rgba($hacker-primary, 0.3);
+			border-left: 3px solid $hacker-accent;
+		}
+		
+		&.other-message {
+			background: rgba($hacker-secondary, 0.3);
+			border-left: 3px solid $hacker-primary;
+		}
+		
+		.username {
+			color: $hacker-accent;
+			font-weight: bold;
+			margin-bottom: 3px;
+		}
+		
+		.message-text {
+			color: $hacker-text;
+		}
+	}
+}
+
+.chat-input-container {
+	padding: 10px;
+	background: rgba($hacker-secondary, 0.2);
+	display: flex;
+	gap: 8px;
+	
+	input {
+		flex: 1;
+		background: $hacker-bg;
+		border: 1px solid $hacker-primary;
+		color: $hacker-text;
+		padding: 8px 12px;
+		border-radius: 6px;
+		font-family: 'Courier New', monospace;
+		font-size: 11px;
+		
+		&:focus {
+			outline: none;
+			border-color: $hacker-accent;
+			box-shadow: 0 0 5px $hacker-accent;
+		}
+	}
+	
+	button {
+		background: linear-gradient(45deg, $hacker-primary, $hacker-accent);
+		border: none;
+		color: $hacker-text;
+		padding: 8px 12px;
+		border-radius: 6px;
+		cursor: pointer;
+		font-size: 12px;
+		transition: all 0.3s ease;
+		
+		&:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 0 10px $hacker-accent;
+		}
+	}
+}
+
+.wrapper-no7{
+	display: flex;
+    justify-content: center;
+	.animation-wrapper{
+		display: flex;
+		&.notvisible{
+			display: none;
+		}
+	}
+	.cat{
+		width: 80%;
+		overflow: visible;
+		
+		// Remove all borders and make unified appearance
+		* {
+			stroke: none;
+			stroke-width: 0;
+		}
+		
+		// Hacker-themed cat colors - unified look
+		.body-backcircle,
+		.body-frontcircle {
+			fill: $hacker-secondary;
+		}
+		
+		.body-between {
+			fill: $hacker-secondary;
+		}
+		
+		.head {
+			fill: $hacker-secondary;
+		}
+		
+		.ears-l,
+		.ears-r {
+			fill: $hacker-secondary;
+		}
+		
+		.tail {
+			fill: $hacker-secondary;
+		}
+		
+		.backlegs1,
+		.backlegs2,
+		.frontlegs1,
+		.frontlegs2 {
+			fill: $hacker-secondary;
+		}
+		
+		// Add unified glow effect to the entire cat
+		filter: drop-shadow(0 0 8px $hacker-accent);
+		transition: all 0.3s ease;
+		cursor: pointer;
+		
+		&:hover {
+			filter: drop-shadow(0 0 15px $hacker-accent) drop-shadow(0 0 25px $hacker-primary);
+			transform: scale(1.02);
+		}
+	}
+	.cat-wrapper{
+		width: 300px;
+	}
+	.eyes{
+		circle{
+			fill: $hacker-accent; // Purple eyes for hacker theme
+		}
+	}
+	.frontlegs,
+	.backlegs{
+		opacity: 1;
+	}
+	.logoani{
+		align-self: flex-end;
+		margin-left: -25px;
+		font-size: 45px;
+		color: $hacker-primary;
+		text-shadow: 0 0 10px $hacker-accent, 0 0 20px $hacker-accent;
+		font-family: 'Courier New', monospace;
+		font-weight: bold;
+		animation: glitch 2s infinite;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		
+		&:hover {
+			transform: scale(1.1);
+			text-shadow: 0 0 20px $hacker-accent, 0 0 40px $hacker-accent;
+			color: $hacker-accent;
+		}
+	} 
+	.logo{
+		font-size: 55px;
+		opacity: 0;
+		position: absolute;
+		top:-40px;
+		color: $hacker-primary;
+		text-shadow: 0 0 15px $hacker-accent, 0 0 30px $hacker-accent;
+		font-family: 'Courier New', monospace;
+		font-weight: bold;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		
+		&:hover {
+			transform: scale(1.05);
+			text-shadow: 0 0 25px $hacker-accent, 0 0 50px $hacker-accent;
+			color: $hacker-accent;
+		}
+		
+		&.visible{
+			opacity: 1;
+			top:40px;
+			transition: all 1s;
+		}
+	}
+	.restart{
+		display: none;
+    	font-size: 18px;
+    	position: fixed;
+    	top: 30%;
+    	left: 50%;
+    	transform: translateX(-50%);
+    	background-color: $hacker-bg;
+    	border: 2px solid $hacker-primary;
+    	box-shadow: 0 0 15px $hacker-accent;
+    	padding: 15px 25px;
+    	border-radius: 10px;
+    	color: $hacker-text;
+    	font-family: 'Courier New', monospace;
+    	cursor: pointer;
+    	transition: all 0.3s ease;
+    	text-decoration: none;
+    	z-index: 1001;
+    	&:hover{
+    		background-color: $hacker-secondary;
+    		box-shadow: 0 0 25px $hacker-accent;
+    		transform: translateX(-50%) translateY(-2px);
+    		color: $hacker-text;
+    		text-decoration: none;
+    	}
+    	&:visited {
+    		color: $hacker-text;
+    		text-decoration: none;
+    	}
+		&.visible{
+			display: block;
+		}
+	}
+	.layout{
+		display: block;
+		opacity: 1;
+		width: 80%;
+		position: absolute;
+		top: 40px;
+		transition: opacity 1s;
+		&.notvisible{
+			display: none;
+			opacity: 0;
+		}
+		li{
+			height: 15px;
+			background-color: $hacker-primary;
+			box-shadow: 0 0 5px $hacker-accent;
+		}
+		ul{
+			display:flex;
+			margin: 0;
+			padding: 0;
+		}
+		li{
+			width: 50px;
+			margin-left: 20px;
+			list-style: none;
+			background-color: $hacker-primary;
+			box-shadow: 0 0 5px $hacker-accent;
+		}
+		.layout__nav{
+			display: flex;
+			justify-content: space-between;
+
+		}
+		.layout__nav-left,
+		.layout__nav-right{
+			width: 40%;
+		}
+		.layout__nav-left{
+			li:first-child{
+				margin-left: 0;
+			}
+		}
+		.layout__nav-right{
+			flex-direction: row-reverse;
+		}
+		.layout__title{
+			width: 80%;
+			height: 40px;
+			background-color: $hacker-primary;
+			box-shadow: 0 0 10px $hacker-accent;
+			margin-top: 150px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+		.layout__content{
+			display: flex;
+			justify-content: center;
+			flex-direction: column;
+			align-items: center;
+			div{
+				&:first-child{
+					margin-top: 100px;
+				}
+				width: 80%;
+				height: 20px;
+				background-color: $hacker-primary;
+				box-shadow: 0 0 5px $hacker-accent;
+				margin-top: 20px;
+			}
+		}
+	}
+	@media screen and (max-width: 500px) {
+  		.layout{
+    		width: 100%;
+  		
+  		.layout__nav,
+  		.layout__nav-left,
+  		.layout__nav-right{
+  			display: none; 
+  		}	
+  		.layout__title{
+  			margin-top: 100px;
+  		}
+  		.layout__content{
+  			div{
+				&:first-child{
+					margin-top: 40px;
+				}
+  			}
+  		}
+  		}
+	}
+	@media screen and (max-width: 768px) {		
+  		.layout{
+    		width: 100%;
+  
+	  		.layout__title{
+	  			margin-top: 100px;
+	  		}
+	  		.layout__content{
+	  			div{
+					&:first-child{
+						margin-top: 40px;
+						}
+	  				}
+	  			}
+	  		.layout__title{
+	  			margin-top: 70px;
+	  		}
+	  		.layout__nav{
+	  			margin-top: 20px;
+	  		}
+	  		.layout__nav-left,
+			.layout__nav-right{
+				width: 35%;
+			}
+  		}
+  		.logo{
+  			font-size: 45px;
+  		}
+	
+}
+}  
+
